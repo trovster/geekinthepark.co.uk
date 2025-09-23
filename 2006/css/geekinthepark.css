@@ -1,0 +1,315 @@
+/*
+* Author: 		Trevor Morris
+* Contact:		trovster@gmail.com
+* Version:		1.0
+* Created:		14/07/2006
+* Last Updated:		25/07/2006
+*
+* CONTENTS
+* -------------------
+* == INCLUDE
+* == defaults
+*
+
+/* == INCLUDE
+--------------------------------------------------------------------------------------------------*/ 
+@import url(defaults.css);
+@import url(forms.css);
+
+/* =gen GENERAL
+-------------------------------------------------------------------------------------------------- */
+html, body {
+	color: #fff;
+	background: #390 url(images/background.gif) no-repeat 50% 0;
+}
+#container {
+	position: relative;
+	background: transparent url(images/background-repeat.gif) repeat-x 0 0;
+}
+#branding {
+	height: 159px;
+	background: transparent url(images/background.gif) no-repeat 50% 0;
+}
+#branding h1 {
+	width: 605px; height: 169px;
+	margin: 0 auto;
+}
+#branding h1 a {
+	position: relative; z-index: 50;
+	width: 605px; height: 193px;
+	margin-left: -37px;
+	background-image: url(images/geek-in-the-park-logo.png);
+}
+ul, ol {
+	list-style: none;
+}
+em.location {
+	font-style: normal;
+}
+h4 {
+	margin-bottom: -0.95em;
+}
+h4#train {
+	margin-top: 1em;
+}
+a:link, a:visited, a:hover, a:active {
+	color: #fff;
+}
+a:hover {
+	text-decoration: none;
+}
+#see {
+	margin: 2em 0 0.5em;
+	font-size: 1.5em;
+	text-align: center; text-transform: uppercase;
+}
+#see strong,
+strong.event {
+	font-weight: normal;
+}
+#content,
+#comments ol,
+#comments form,
+form#comments-form {
+	width: 760px;
+	margin: 0 auto;
+}
+#content {
+	margin-top: 20px;
+}
+#content h2,
+#content h3,
+#comments h3,
+form#comments-form dt {
+	margin: 2em 0 -0.25em;
+	text-transform: uppercase; line-height: 32px;
+	font-weight: normal; font-size: 1.5em;
+}
+#content-main h2,
+#content-main h3 {
+	padding-left: 40px;
+	background: url(images/sunflower.png) no-repeat 0 0;
+}
+#content-supplementary h3 {
+	margin-top: 2.25em;
+}
+
+	#content-main,
+	#content-supplementary,
+	#comments .hentry .entry-content {
+		float: left;
+	}
+	#content-main,
+	#comments .hentry .entry-content {
+		width: 550px;
+		padding-bottom: 30px;
+	}
+	#content-supplementary {
+		width: 160px;
+		margin-left: 40px;
+		font-size: 0.9em;
+	}
+	#content-supplementary ul#sponsors  {
+		list-style: none;
+	}
+	#content-supplementary ul#sponsors li a {
+		width: 156px;
+		background-image: url(images/sponsor_logos.gif);
+	}
+	#content-supplementary ul#sponsors li.multipack a {
+		height: 82px;
+	}
+	#content-supplementary ul#sponsors li.foe a {
+		height: 75px;
+		background-position: 0 -82px;
+	}
+	#content-supplementary ul#sponsors li.creation a {
+		height: 32px;
+		margin-top: 20px;
+		background-position: 0 -177px;
+	}
+
+
+#speakers .vcard {
+	clear: left;
+}
+#speakers .vcard img {
+	float: left;
+	margin: 0 10px 10px 0;
+}
+
+#map {
+	height: 350px; width: 550px;
+	color: #000;
+}
+#weather {
+	padding-left: 60px;
+	background: url(images/umbrella.png) no-repeat 0 10px;
+}
+
+/* =com COMMENTS
+-------------------------------------------------------------------------------------------------- */
+#comments {
+	clear: both;
+	padding: 82px 0 10px;
+	background: #87B9E4 url(images/water-repeat.gif) repeat-x 0 100%;
+}
+#comments h3 {
+	height: 81px; width: 600px;
+	margin: 0 auto;
+	padding: 5px 0 15px 160px;
+	background: url(images/comment-lily.png) no-repeat 0 0;
+}
+#comments .hentry {
+	clear: both;
+	position: relative;
+	background: url(images/bubbles.png) no-repeat -45px 100%;
+}
+#comments .lli {
+	background: none;
+}
+	#comments li {
+	}
+	/* funny icons */
+	#comments li a.bookmark {
+		background-image: url(images/icons.png);
+	}
+	#comments li a.dingy {
+		position: absolute; left: 570px; top: 25px;
+		height: 45px; width: 65px;
+		background-position: -5px -5px;
+	}
+	#comments li a.sign {
+		position: absolute; left: 570px; top: 25px;
+		height: 55px; width: 65px;
+		background-position: -93px 0;
+	}
+	#comments li a.lily-pad {
+		position: absolute; left: 570px; top: 25px;
+		height: 58px; width: 55px;
+		background-position: -10px -65px;
+	}
+	#comments li a.bottle {
+		position: absolute; left: 570px; top: 25px;
+		height: 55px; width: 68px;
+		background-position: -88px -70px;
+	}
+	#comments li a.beach-ball {
+		position: absolute; left: 570px; top: 25px;
+		height: 62px; width: 65px;
+		background-position: -102px -143px;
+	}
+	#comments li a.fish {
+		position: absolute; left: 570px; top: 25px;
+		height: 32px; width: 50px;
+		background-position: -108px -228px;
+	}
+	#comments li a.black-duck {
+		position: absolute; left: 570px; top: 25px;
+		height: 50px; width: 75px;
+		background-position: 0 -350px;
+	}
+	#comments li a.white-duck {
+		position: absolute; left: 570px; top: 25px;
+		height: 50px; width: 75px;
+		background-position: 0 -280px;
+	}
+	#comments li a.yellow-duck {
+		position: absolute; left: 570px; top: 25px;
+		height: 50px; width: 80px;
+		background-position: -2px -210px;
+	}
+	#comments li a.bread {
+		position: absolute; left: 570px; top: 25px;
+		height: 57px; width: 55px;
+		background-position: -103px -277px;
+	}
+	#comments li a.bob {
+		position: absolute; left: 570px; top: 25px;
+		height: 49px; width: 34px;
+		background-position: -116px -355px;
+	}
+	
+	#comments .hentry {
+		position: relative;
+	}
+	#comments .hentry .gravatar {
+		position: absolute; top: 7px; left: 27px;
+	}
+	#comments .hentry .information a:hover {
+		text-decoration: none;
+	}
+	#comments .hentry .information {
+		margin: 10px 0 -0.25em 0; padding: 15px 0 0 100px;
+		font-size: 0.85em;
+		background: transparent url(images/boat.png) no-repeat 0 0;
+	}
+	#comments .hentry em.vcard {
+		font-style: normal;
+	}
+	#comments .hentry .date-published span.ago {
+		display: block;
+	}
+	#comments .hentry .entry-content {
+		color: #336;
+	}
+	#comments .hentry .entry-content p {
+		margin-top: 0;
+	}
+	
+
+/* comments form */
+form#comments-form {
+	clear: both;
+	margin-top: 40px; padding: 20px 0 50px;
+}
+form#comments-form fieldset.submit-fieldset ul li {
+	float: left;
+	margin-right: 5px;
+	list-style: none;
+}
+form#comments-form dt,
+form#comments-form dd,
+form#comments-form dd input,
+form#comments-form dd textarea {
+	width: 350px;
+}
+form#comments-form dt {
+	margin: 0.65em 0 0;
+	text-align: center;
+	font-size: 1.25em;
+}
+form#comments-form dt strong {
+	font-weight: normal;
+}
+form#comments-form dt.required,
+form#comments-form dd.required {
+	padding-right: 75px;
+	background: url(images/required.gif) no-repeat 100% 0;
+}
+form#comments-form dt.required {
+	background-position: 100% 10px;
+}
+form#comments-form dd.required {
+	background-position: 100% -22px;
+}
+
+/* =foo FOOTER
+-------------------------------------------------------------------------------------------------- */
+#footer {
+	display: none;
+}
+
+
+/* style only :( */
+#grass-top,
+#grass-bottom {
+	position: relative; z-index: 501;
+	height: 70px;
+	margin-bottom: -55px;
+	background: transparent url(images/grass-repeat-top.png) repeat-x 0 0;
+}
+#grass-bottom {
+	height: 39px;
+	margin: -10px 0 0;
+}

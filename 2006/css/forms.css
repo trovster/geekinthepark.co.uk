@@ -1,0 +1,65 @@
+/* == GENERAL FORM STYLING
+--------------------------------------------------------------------------------------------------*/
+form {}
+form fieldset {}
+form fieldset dl {}
+form fieldset dl dt,
+form fieldset dl dd {}
+form fieldset dl dt {}
+form fieldset dl dd {}
+
+/* basic form controls */
+form fieldset dl input,
+form fieldset dl textarea {
+	padding: 2px;
+	border: 0;
+	color: #fff;
+	background-color: #1b4e0a !important;
+}
+/* specific form controls */
+form fieldset dl .text input {}
+form fieldset dl .password input {}
+form fieldset dl textarea {}
+form fieldset dl select {}
+
+
+/* == REQUIRED INPUTS
+--------------------------------------------------------------------------------------------------*/
+form fieldset dl .required label strong {} /* required label text is inside strong element */
+form fieldset dl .required input,
+form fieldset dl .required textarea {
+}
+
+
+/* == ERROR FEEDBACK
+--------------------------------------------------------------------------------------------------*/
+form fieldset dl .error input,
+form fieldset dl .error textarea {
+	/*background-color: #fcc; /* light red */
+	/*border-color: #c00; /* dark red */
+}
+form fieldset dl .error label {
+	/*color: #c00; /* dark red */
+}
+/* error feedback - text */
+form fieldset dl dt em.error {
+	display: none;
+}
+form fieldset dl dt.textarea em.error {}
+
+
+/* == SUBMIT - styling for submission - http://treehousemagazine.com/contributors/trevor-morris/
+--------------------------------------------------------------------------------------------------*/
+form fieldset.submit-fieldset {}
+form fieldset.submit-fieldset li {}
+form fieldset.submit-fieldset input.submit {
+	height: 60px; width: 266px;
+	margin: 10px 40px 0;
+	border: 0;
+	background-image: url(images/muddy-comment-button.gif); /* all buttons in one image */
+}
+form fieldset.submit-fieldset input.submit:hover,
+form fieldset.submit-fieldset .hover input.submit {
+	background-position: 0 0; /* hover position of background image */
+	cursor: pointer; /* clickable cue */
+}

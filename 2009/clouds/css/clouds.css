@@ -1,0 +1,48 @@
+html, body {
+	height: 100%;
+	margin: 0; padding: 0;
+	background: #3670C2 url(../img/sky.jpg) repeat 0 0;
+}
+
+#sun {
+	position: absolute; top: 5%; right: 15%;
+	height: 161px; width: 156px;
+	background: url(../img/sun.jpg) no-repeat 0 0;
+}
+
+#clouds {
+	position: relative; overflow: hidden;
+	height: 200px;
+	padding: 0; margin: 0;
+	list-style: none;
+}
+#clouds li {
+	position: absolute; top: 0;
+	background: no-repeat 0 0;
+	display: none;
+}
+#clouds #cloud1 {
+	left: 2%; z-index: 10;
+	height: 195px; width: 289px;
+	background-image: url(../img/clouds/1.png);
+}
+#clouds #cloud2 {
+	left: 23%;
+	height: 144px; width: 270px;
+	background-image: url(../img/clouds/2.png);
+}
+#clouds #cloud3 {
+	left: 45%; z-index: 20;
+	height: 137px; width: 197px;
+	background-image: url(../img/clouds/3.png);
+}
+#clouds #cloud4 {
+	right: 20%;
+	height: 177px; width: 307px;
+	background-image: url(../img/clouds/4.png);
+}
+#clouds #cloud5 {
+	right: 2%;
+	height: 195px; width: 254px;
+	background-image: url(../img/clouds/5.png);
+}

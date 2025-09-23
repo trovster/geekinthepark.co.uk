@@ -1,0 +1,81 @@
+/* == DEFAULTS
+--------------------------------------------------------------------------------------------------*/ 
+* {
+	margin: 0; padding: 0;
+}
+html, body {
+	background-color: #fff;
+}
+p, ul, ol, dl, blockquote, form, pre {
+	margin: 1em 0;
+}
+form, fieldset, a img {
+	border: 0;
+}
+abbr, acronym {
+	border-bottom: 0;
+}
+body {
+	position: relative;
+	font: normal normal 86%/1.3em Georgia, 'Times New Roman', Times, serif;
+}
+
+
+
+/* == METHODS - Accessible Hiding
+-------------------------------------------------------------------------------------------------- */
+.access,
+legend,
+#skiplinks,
+#branding p,
+#footer h2,
+#content-supplementary h2,
+#sign-up-form label,
+h3.summary strong,
+#add-comment h4 {
+	position: absolute;
+	left: -9999px;
+	height: 0.0;
+	overflow: hidden;
+	font-size: 0.0;
+}
+
+
+/* == METHODS - Image Replacement (Phark) http://phark.typepad.com/phark/2003/08/accessible_imag.html
+-------------------------------------------------------------------------------------------------- */
+.gilder-levin,
+#branding h1 a,
+#footer h3 a,
+form fieldset input.submit,
+#content-supplementary ul#sponsors li a,
+#comments li a.bookmark {
+	display: block;
+	overflow: hidden;
+	text-decoration: none; text-indent: -9999px;
+	font-size: 0.0;	line-height: 0.0;
+	background: transparent no-repeat 0 0;
+}
+
+/* == METHODS - Easy Clearing - http://www.positioniseverything.net/easyclearing.html
+-------------------------------------------------------------------------------------------------- */
+.clearfix::after,
+#content::after,
+#content-main::after,
+form#sign-up-form::after,
+#comments .hentry::after {
+	content: '.';
+	display: inline-block;
+	display: block;
+	clear: both;
+	height: 0.0;
+	visibility: hidden;
+}
+* html .clearfix,
+* html #content,
+* html #content-main,
+* html form#sign-up-form,
+* html #comments .hentry {
+	/* Hides from IE-mac \*/
+	height: 1%;
+	/* End hide from IE-mac */
+}

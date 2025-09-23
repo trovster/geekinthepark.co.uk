@@ -1,0 +1,8 @@
+<?php if(!empty($url['href'])): ?>
+<url>
+		<loc><?php echo $url['href']; ?></loc>
+		<?php if(isset($url['priority'])): ?><priority><?php echo $url['priority']; ?></priority>
+	<?php endif; ?>
+</url>
+
+<?php endif; ?>

@@ -1,0 +1,57 @@
+OK, here are my ideas and thoughts on this year's Geek in the Park
+event, the title of which is going to be – Geek in the Park '09
+
+My idea for the visual style is the amateur-looking hand drawn
+typography and cartoon renderings found on many 'quirky' Hollywood
+movies, probably most recognisable and well-known on the Juno poster.
+I have attached a couple of different posters which outline the logo
+idea. Other posters can be found at;
+http://abduzeedo.com/hand-drawn-movie-posters – The Go Getters (&
+Juno) have the logo idea I wanted, and BackSeat has the level of
+rendering I'd expect from the outer-edge design I've outlined below.
+
+I also like the junxtoposition between the line-drawing and real-life,
+or at least more finished cartoon as found in the opening credits, see
+– http://www.shadowplaystudio.com/juno/ I would like this to be the
+overall design of the site, with two main visual styles; the
+outer-edge is line-drawn with very little detail which eventually ends
+in nothing, then a 960-width centered design which blends with the
+outer-edge line-drawn world, filling in more details, but still
+maintaining the quirky hand drawn style.
+
+Now, how far you take the poster idea is up to you. The site should
+have a relatively defined edge, with the colour-usage and level of
+detail, compared to the outer-edge, but I am unsure whether it would
+work to include other poster elements. I was thinking could have
+"Coming Soon", "The Multipack Presents", "In association with Opera
+and The Design Frontier", as well as the footer being styled on movie
+poster-footers, including starring, credits, copyright, roman-numeral
+years etc.
+
+
+Content
+---------------------------------------------------------------
+The site would include content similar to previous events, this includes;
+* Introduction blurb
+* Speaker and Talk information (either two or three speakers),
+* Day / Evening details such as venue,
+* Travel information and directions,
+* "Newsletter" sign-up form
+
+New features;
+Twitter account link,
+Facebook Event page link,
+Multipack link
+
+
+Previous Event Pages
+---------------------------------------------------------------
+http://2008.geekinthepark.co.uk
+http://2006.geekinthepark.co.uk
+http://www.geekinthepark.co.uk
+
+
+Inspirational Event Sites
+---------------------------------------------------------------
+http://stackoverflow.carsonified.com
+http://events.carsonified.com

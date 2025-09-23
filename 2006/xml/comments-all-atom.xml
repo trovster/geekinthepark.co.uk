@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>	
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/">
+	<title type="text">Geek in the Park 2006</title>
+	<link rel="alternate" type="text/html" href="http://www.geekinthepark.co.uk" />
+	<link rel="self" type="application/atom+xml" href="http://www.geekinthepark.co.uk/xml/comments-all-atom.xml" />
+	<updated>2006-08-27T09:24:04-05:00</updated>
+	<author>
+		<name>trovster</name>
+		<uri>http://www.geekinthepark.co.uk/</uri>
+	</author>
+	<rights>© trovster and the Multipack</rights>
+	<id>http://www.geekinthepark.co.uk</id>
+	<icon>http://www.geekinthepark.co.uk/favicon.ico</icon>
+	<entry>
+		<title type="text">Comment on Geek in the Park by Jem</title>
+		<content type="html"><![CDATA[Why do I always hear about these things far too late?!
+
+I hope there'll be another one next year..]]></content>
+		<link rel="alternate" href="http://www.geekinthepark.co.uk/#c_373" type="text/html" hreflang="en" />
+		<id>tag:,2006-09-03:/#c_373</id>
+		<updated>2006-09-03T22:57:46-05:00</updated>
+		<published>2006-09-03T22:57:46-05:00</published>
+		<author>
+			<name>Jem</name>
+			<uri>http://www.jemjabella.co.uk</uri>
+		</author>
+	</entry>
+	<entry>
+		<title type="text">Comment on Geek in the Park by Roger Karlsson</title>
+		<content type="html"><![CDATA[Great design!]]></content>
+		<link rel="alternate" href="http://www.geekinthepark.co.uk/#c_352" type="text/html" hreflang="en" />
+		<id>tag:,2006-09-02:/#c_352</id>
+		<updated>2006-09-02T02:51:03-05:00</updated>
+		<published>2006-09-02T02:51:03-05:00</published>
+		<author>
+			<name>Roger Karlsson</name>
+			<uri>http://rogerkarlsson.com</uri>
+		</author>
+	</entry>
+	<entry>
+		<title type="text">Comment on Geek in the Park by bruce</title>
+		<content type="html"><![CDATA[Not as good as a transcript, but here's the notes that Patrick and I prepared for the talk (with some deciphering annotations as well): 
+http://www.brucelawson.co.uk/index.php/2006/geek-in-the-park-pragmatic-accessibility/]]></content>
+		<link rel="alternate" href="http://www.geekinthepark.co.uk/#c_313" type="text/html" hreflang="en" />
+		<id>tag:,2006-08-30:/#c_313</id>
+		<updated>2006-08-30T11:28:02-05:00</updated>
+		<published>2006-08-30T11:28:02-05:00</published>
+		<author>
+			<name>bruce</name>
+			<uri>http://www.brucelawson.co.uk</uri>
+		</author>
+	</entry>
+	<entry>
+		<title type="text">Comment on Geek in the Park by Steven Nash</title>
+		<content type="html"><![CDATA[Hi,
+
+It was an interesting discussion about how far you can realistically go in achieving accessibility in a corporate environment.  I expect I will be buying the book very soon to further my own case when I try and pimp adherance to web standards at the place I work at.]]></content>
+		<link rel="alternate" href="http://www.geekinthepark.co.uk/#c_298" type="text/html" hreflang="en" />
+		<id>tag:,2006-08-28:/#c_298</id>
+		<updated>2006-08-28T23:07:02-05:00</updated>
+		<published>2006-08-28T23:07:02-05:00</published>
+		<author>
+			<name>Steven Nash</name>
+			<uri>http://www.floridatix.co.uk</uri>
+		</author>
+	</entry>
+	<entry>
+		<title type="text">Comment on Geek in the Park by Fallen Angel</title>
+		<content type="html"><![CDATA[I loved every minute of it! Being able to talk to people who don't roll their eyes and fall asleep when you start talking about semantics and web standards and such like - bliss! And Patrick and Bruce's little chat was spot on...just one question - when and where is next year's - I'll put it in my diary now ;-)]]></content>
+		<link rel="alternate" href="http://www.geekinthepark.co.uk/#c_295" type="text/html" hreflang="en" />
+		<id>tag:,2006-08-28:/#c_295</id>
+		<updated>2006-08-28T13:02:45-05:00</updated>
+		<published>2006-08-28T13:02:45-05:00</published>
+		<author>
+			<name>Fallen Angel</name>
+			<uri>http://www.master-web.org</uri>
+		</author>
+	</entry>
+	<entry>
+		<title type="text">Comment on Geek in the Park by patrick h. lauke</title>
+		<content type="html"><![CDATA[Good stuff! I really enjoyed how the discussion in the evening evolved...some interesting thoughts came up on our various tangents that are certainly worth exploring further (toolbars for users, rather than developers, for instance).]]></content>
+		<link rel="alternate" href="http://www.geekinthepark.co.uk/#c_290" type="text/html" hreflang="en" />
+		<id>tag:,2006-08-28:/#c_290</id>
+		<updated>2006-08-28T04:06:20-05:00</updated>
+		<published>2006-08-28T04:06:20-05:00</published>
+		<author>
+			<name>patrick h. lauke</name>
+			<uri>http://www.splintered.co.uk</uri>
+		</author>
+	</entry>
+	<entry>
+		<title type="text">Comment on Geek in the Park by Andy Higgs</title>
+		<content type="html"><![CDATA[My write up here...
+
+http://andyhiggs.co.uk/blog/?view=plink&id=470
+
+I had a great time; thanks to Trev, Bruce and Patrick for some sunlight exposure.]]></content>
+		<link rel="alternate" href="http://www.geekinthepark.co.uk/#c_288" type="text/html" hreflang="en" />
+		<id>tag:,2006-08-28:/#c_288</id>
+		<updated>2006-08-28T00:31:56-05:00</updated>
+		<published>2006-08-28T00:31:56-05:00</published>
+		<author>
+			<name>Andy Higgs</name>
+			<uri>http://andyhiggs.co.uk/blog/?view=plink&amp;id=470</uri>
+		</author>
+	</entry>
+	<entry>
+		<title type="text">Comment on Geek in the Park by bruce</title>
+		<content type="html"><![CDATA[Thanks to all who turned up to listen to Patrick and me pontificate. 
+
+Thoroughly enjoyed it. Gonna be one next year?]]></content>
+		<link rel="alternate" href="http://www.geekinthepark.co.uk/#c_287" type="text/html" hreflang="en" />
+		<id>tag:,2006-08-27:/#c_287</id>
+		<updated>2006-08-27T23:31:48-05:00</updated>
+		<published>2006-08-27T23:31:48-05:00</published>
+		<author>
+			<name>bruce</name>
+			<uri>http://www.brucelawson.co.uk</uri>
+		</author>
+	</entry>
+	<entry>
+		<title type="text">Comment on Geek in the Park by timbo</title>
+		<content type="html"><![CDATA[Saw this a while ago and actually got it together to get to the discussion and am very glad that I did. Cheers to the oranisers and the speakers. Do it again soon.]]></content>
+		<link rel="alternate" href="http://www.geekinthepark.co.uk/#c_285" type="text/html" hreflang="en" />
+		<id>tag:,2006-08-27:/#c_285</id>
+		<updated>2006-08-27T13:01:03-05:00</updated>
+		<published>2006-08-27T13:01:03-05:00</published>
+		<author>
+			<name>timbo</name>
+		</author>
+	</entry>
+	<entry>
+		<title type="text">Comment on Geek in the Park by Stuart Maynard-Keene</title>
+		<content type="html"><![CDATA[Just got back from the day event, really enjoyed it, couldn't bring myself to drag the kids to the discussion, so hopefully there will be another one, just a pity the summer is so nearly over. Oh well here to next year…]]></content>
+		<link rel="alternate" href="http://www.geekinthepark.co.uk/#c_279" type="text/html" hreflang="en" />
+		<id>tag:,2006-08-27:/#c_279</id>
+		<updated>2006-08-27T09:24:04-05:00</updated>
+		<published>2006-08-27T09:24:04-05:00</published>
+		<author>
+			<name>Stuart Maynard-Keene</name>
+			<uri>http://www.stuup.com</uri>
+		</author>
+	</entry>
+
+</feed>

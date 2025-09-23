@@ -1,0 +1,70 @@
+<section id="speakers">
+	<h1>Speakers</h1>
+	<?php echo ul(array_map('speakersUl', $speakers)); ?>
+<!-- end of section #speakers -->
+</section>
+
+<section id="intro">
+	<p class="lede">Join us for an all-day family event including a relaxing picnic and an evening of illuminating talks.</p>
+	<div class="buy">
+		<a href="http://geekinthepark2011.eventbrite.com">
+			<p class="cost">Just £10 Entry.</p>
+			<p>Register today.</p>
+			<p class="note">Limited places available!</p>
+		</a>
+	</div>
+<!-- end of section #intro -->
+</section>
+
+<section id="about" class="vevent" itemscope itemtype="http://schema.org/SocialEvent">
+	<h2>About the Event</h2>
+	
+	<p class="introduction description">Join us on <strong>Saturday 13th August 2011</strong> for an all-day family event including a relaxing picnic
+	and an evening of illuminating talks by web industry leaders <?php echo implode(', ', array_map('speakersInline', $speakers)); ?>.</p>
+
+	<p>The big day is taking place in <em class="location adr" itemprop="address" itemscope itemtype="http://schema.org/PostalAddress">
+	<span class="locality" itemprop="addressLocality">Royal Leamington Spa</span>, <span class="region" itemprop="addressRegion">Warwickshire</span></em>.
+	Split in to two main events, <strong class="summary">Geek in the Park</strong>
+	starts with The Picnic during the day, followed by The Discussion in the evening. The event starts on
+	<time class="dtstart" itemprop="startDate" title="2011-08-13T12:00:00+01:00" datetime="2011-08-13T12:00:00+01:00">Saturday at noon</time>
+	and will wrap up by&nbsp;<time class="dtend" itemprop="endDate" title="2011-08-13T23:00:00+01:00" datetime="2011-08-13T23:00:00+01:00">11pm</time>.</p>
+	
+	<p>There are <strong>limited places</strong> available for The Discussion, which you
+	<a href="http://geekinthepark2011.eventbrite.com/">must purchase a ticket to attend</a>. The Discussion
+	will have a <strong>free buffet</strong> for those attending, so you don’t need to worry about food, and the last
+	talk will finish by 9.30pm incase you need to catch the last train&nbsp;home!</p>
+
+	<p>Please add your interest on the <a href="http://lanyrd.com/2011/geekinthepark/">Lanyrd event page</a> and
+	follow <a href="http://twitter.com/geekinthepark">@geekinthepark on Twitter</a> to get the latest news about the&nbsp;event.</p>
+<!-- end of section #about -->
+</section>
+
+<section id="recent-tweets">
+	<h2>Recent Tweets</h2>
+	
+	<ol class="hatom tweets">
+	<?php $tweets->connect()->latest(4); ?>
+	<?php $i = 0; $total = $tweets->count(); foreach($tweets as $tweet): ?>
+		<?php
+		$attr = array(
+			'id'	=> 'tweet-' . $tweet->tweetid,
+			'class'	=> class_count_attr($i, $total, array('hentry')),
+		);
+		?>
+		<li<?php echo attr($attr); ?>>
+			<div class="entry-content">
+				<?php echo $tweet->output() ?>
+			</div>
+			<a href="<?php echo $tweet->permalink(); ?>" rel="bookmark" class="url">
+				<time class="published updated entry-title" datatime="<?php echo date('c', $tweet->time); ?>"><?php echo date('jS F', $tweet->time); ?></time>
+			</a>
+		</li>
+	<?php $i++; endforeach; ?>
+	</ol>
+	
+	<?php /*
+	<p class="follow"><a href="http://twitter.com/geekinthepark" class="twitter-follow-button" data-show-count="false">Follow @geekinthepark</a></p>
+	*/ ?>
+	<p class="follow"><a href="http://twitter.com/geekinthepark" data-show-count="false">Follow @geekinthepark</a></p>
+<!-- end of section #recent-tweets -->
+</section>

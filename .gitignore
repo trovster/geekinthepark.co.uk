@@ -1,0 +1,6 @@
+.well-known
+cgi-bin
+_cache
+
+error_log
+*.mp3

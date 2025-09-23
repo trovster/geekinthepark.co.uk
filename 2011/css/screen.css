@@ -1,0 +1,901 @@
+/*
+* @updated		07/07/2011
+* @author		Trevor Morris / Surface
+* @project		Geek in the Park
+* --------------------------------------------------------------------------------------------------*/
+
+/**
+* =hide
+* @section Common
+* @subsection Accessible Hiding
+* --------------------------------------------------------------------------------------------------
+*/
+.access,
+legend, table caption,
+.more a strong, a.more strong, .more a span, a.more span,
+.geo,
+#speakers h1 {
+	position: absolute; left: -9999px;
+	overflow: hidden;
+	height: 0; width: 0;
+	font-size: 0; line-height: 0;
+}
+
+
+/**
+* =typography
+* @section Typography
+* --------------------------------------------------------------------------------------------------
+*/
+html, body {
+	font-family: Georgia, Times, serif;
+	font-size: 16px; color: #666; line-height: 1.5;
+}
+body {
+	padding-top: 2.5em;
+}
+
+@font-face {
+	font-family: 'League Gothic';
+	font-style: normal; font-weight: normal;
+	src: local('League Gothic'), local('League-Gothic'), url('/css/font/League Gothic.otf') format('otf');
+}
+
+
+p, ul, ol, blockquote,
+h1, h2, h3, h4, h5, h6 {
+	margin: 0 0 0.75em;
+}
+h1, h2, h3 {
+	margin: 0 0 5px;
+	font-family: sans-serif;
+	color: #c36; font-weight: normal;
+}
+h1 {
+	font-size: 56px; color: #178;
+	font-family: "League Gothic", "league-gothic", Arial, sans-serif;
+	letter-spacing: 0.02em; font-weight: normal;
+	margin-bottom: 20px;
+	background: url(img/misc/divider.gif) repeat-x 0 100%;
+}
+h2 {
+	font-size: 28px; line-height: 1.2;
+}
+h3 {
+	font-size: 16px; font-weight: bold; color: #333;
+}
+
+a {
+	position: relative;
+	color: #c36; font-weight: bold;
+}
+a:hover,
+a:focus,
+a:active {
+	text-decoration: none;
+}
+a:active {
+	top: 1px; left: 1px;
+}
+
+ol, ul {
+	padding-left: 16px;
+}
+	ol li,
+	ul li {
+		margin-bottom: 5px;
+	}
+
+img {
+	display: block;
+}
+.map img {
+	border: 0;
+	background: transparent;
+}
+
+
+/**
+* =header
+* @section General Layout
+* @subsection Header
+* --------------------------------------------------------------------------------------------------
+*/
+header {
+	position: relative; z-index: 100;
+	overflow: hidden;
+	padding: 20px 5% 10%;
+	font-size: 100%; text-align: center;
+	background: #a1e0e5 url(img/layout/header.jpg) repeat-x 50% 100%;
+}
+	header h1,
+	header h2,
+	header p {
+		margin: 0;
+		color: #289;
+		text-transform: uppercase; font-weight: normal;
+		background: #A1E0E5;
+	}
+	header strong,
+	header em {
+		font-weight: normal; font-style: normal;
+	}
+	header h1,
+	header h1 a,
+	header h1 a:active {
+		top: 0; left: 0;
+		color: #fff; text-decoration: none; font-weight: normal;
+		line-height: 1;
+	}
+	header h1 {
+		font-size: 800%;
+		margin: 5px 0 10px;
+	}
+		header h1 a {
+			text-shadow: 2px 2px 0 #a1e0e5, 4px 4px 0 #289;
+		}
+	header h2 {
+		font-family: Arial, sans-serif;
+		font-size: 160%; line-height: 1.2; letter-spacing: -0.075em;
+	}
+		header h2 span {}
+		header h2 span::before {
+			content: "•";
+			padding: 0 10px 0 7px;
+		}
+	header p {
+		font-family: Arial, sans-serif;
+		font-size: 110%;
+	}
+
+
+/**
+* =nav
+* @section Navigation
+* --------------------------------------------------------------------------------------------------
+*/
+nav {
+	position: absolute; top: 0; left: 0; right: 0; z-index: 101;
+	width: 100%;
+	background: #146776;
+}
+	nav ul,
+	nav ul li {
+		margin: 0; padding: 0;
+		list-style: none; list-style-image: none;
+		background: none;
+	}
+	nav ul {
+		text-align: center;
+	}
+		nav ul li {
+			display: inline-block;
+			margin: 0 15px 0 0;
+		}
+			nav ul li a {
+				display: inline-block;
+				padding: 0.5em;
+				font-family: sans-serif;
+				font-weight: bold;
+				color: #fff; text-decoration: none; text-transform: uppercase;				
+				opacity: 0.7;
+			}
+			nav ul li a:hover,
+			nav ul li a:focus,
+			nav ul li a:active {
+				top: 0; left: 0;
+				opacity: 0.85;
+			}
+			
+			nav ul li.active a,
+			body.homepage nav ul li.home a {
+				opacity: 1;
+			}
+			nav ul li.active a::after,
+			body.homepage nav ul li.home a::after {
+				position: absolute; left: 50%; bottom: -5px;
+				display: block;
+				content: "";
+				width: 0; height: 0;
+				margin: 0 0 0 -5px;
+				
+				border-top: 5px solid #146776;
+				border-left: 5px solid transparent;
+				border-right: 5px solid transparent;
+			}
+
+
+/**
+* =content
+* @section General Layout
+* @subsection Content
+* --------------------------------------------------------------------------------------------------
+*/
+#content,
+#sponsors h3,
+#sponsors ul {
+	position: relative; z-index: 101;
+	width: 80%; max-width: 900px;
+	margin: 2% auto; padding: 0 0 50px;
+}
+#about,
+#recent-tweets,
+#talk,
+#directions article {
+	position: relative;
+	float: left;
+	display: inline;
+	width: 46%;
+	padding: 0 4% 25px;
+}
+#about,
+#directions #directions-train {
+	padding-left: 0;
+}
+#recent-tweets,
+#talk,
+#directions #directions-road {
+	padding-right: 0;
+}
+
+#intro {
+	overflow: hidden;
+	margin: 0 0 30px; padding: 0 0 40px;
+	background: url(img/misc/divider.gif) repeat-x 0 100%;
+}
+	#intro p.lede {
+		float: left;
+		width: 70%;
+		margin: 0;
+		font-size: 40px; line-height: 1; color: #178;
+	}
+	#intro div.buy {
+		float: right;
+		width: 27%;
+		margin: 0 2px 0 0;
+	}
+		#intro div.buy a {
+			display: block;
+			padding: 15px 0;
+			text-align: center; color: #fff; text-decoration: none;
+			background: #257880;
+			-moz-border-radius: 5px;
+			-webkit-border-radius: 5px;
+			-o-border-radius: 5px;
+			-ms-border-radius: 5px;
+			border-radius: 5px;
+		}
+		#intro div.buy p {
+			margin: 0 0 5px;
+			font-family: "League Gothic", "league-gothic", Arial, sans-serif; letter-spacing: 0.02em;
+			font-size: 40px; line-height: 1; font-weight: normal;
+			text-transform: uppercase;
+		}
+		#content #intro div.buy p.cost,
+		#content #intro div.buy p.note {
+			font-family: Arial, sans-serif;
+			text-decoration: none; color: #9ae5ec;
+		}
+		#intro div.buy p.cost {
+			font-size: 16px; font-weight: bold;
+		}
+		#intro div.buy p.note {
+			font-size: 14px; text-transform: none;
+		}
+		#intro div.buy a:hover p,
+		#intro div.buy a:focus p,
+		#intro div.buy a:active p {
+			text-decoration: underline;
+		}
+	
+	
+#speakers ul li a.url,
+#speakers ul li img,
+#speakers ul li a::after,
+aside.photo,
+aside.photo span,
+aside.photo img {
+	-moz-border-radius: 50%;
+	-webkit-border-radius: 50%;
+	-o-border-radius: 50%;
+	-ms-border-radius: 50%;
+	border-radius: 50%;
+}
+#speakers ul li a.url,
+aside.photo span {
+	display: block;
+	border: 3px solid rgba(230, 240, 242, 0.8);
+}
+	
+p.website,
+p.twitter {
+	margin: 0 0 2px;
+}
+	p.website a,
+	p.twitter a {
+		display: inline-block;
+		padding: 0 0 4px 33px;
+		text-decoration: none; font-size: 14px;
+		background: transparent no-repeat 0 0;
+	}
+	p.website a {
+		background-image: url(img/icon/website.gif);
+	}
+	p.twitter a {
+		background-image: url(img/icon/twitter.gif);
+	}
+	p.website a:hover,
+	p.website a:focus,
+	p.website a:active,
+	p.twitter a:hover,
+	p.twitter a:focus,
+	p.twitter a:active {
+		text-decoration: underline;
+	}
+
+			
+/**
+* =footer
+* @section Footer
+* --------------------------------------------------------------------------------------------------
+*/
+footer {
+	clear: both;
+	padding: 0 0 20px;
+	background: #f1f1f1 url(img/layout/footer-bg.jpg) repeat 50% 0;
+}
+
+			
+/**
+* =speakers
+* @section Speakers
+* --------------------------------------------------------------------------------------------------
+*/
+#speakers {
+	margin: -13% 0 0;
+}
+	#speakers ul,
+	#speakers ul li {
+		margin: 0; padding: 0;
+		list-style: none; list-style-image: none;
+		background: none;
+	}
+	#speakers ul {
+		overflow: hidden;
+		margin: 0 0 0 -3%;
+		text-align: center;
+	}
+		#speakers ul li {
+			display: inline-block;
+			margin: 0 0 3% 3%;
+			width: 21%;
+			vertical-align: top;
+		}
+			#speakers ul li a.url {
+				position: relative;
+				display: block;
+				width: 100%; max-width: 200px;
+				margin: 0 auto;
+				font-size: 190%; color: #fff; text-align: center;
+				line-height: 1; text-decoration: none;
+				outline: 0;
+			}
+			#speakers ul li img {
+				position: relative;
+				display: block;
+				width: 100%; height: auto;
+			}
+			#speakers ul li a.url:hover::after,
+			#speakers ul li a.url:focus::after,
+			#speakers ul li a.url:active::after {
+				position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 110;
+				overflow: hidden;
+				display: block;
+				padding: 32% 0;
+				text-transform: uppercase; vertical-align: middle;
+				background-color: rgba(241, 51, 102, 0.85);
+				content: attr(title);
+			}
+			#speakers ul li.relly-annett-baker a.url:hover::after,
+			#speakers ul li.relly-annett-baker a.url:focus::after,
+			#speakers ul li.relly-annett-baker a.url:active::after {
+				padding: 25% 0;
+			}
+			
+			#speakers ul li div.description,
+			#speakers ul li p.topic {
+				font-size: 14px;
+				text-align: left;
+			}
+			#speakers ul li div.description {
+				margin: 15px 0 0;
+			}
+				.vcard div.description strong {
+					color: #333;
+				}
+			#speakers ul li p.topic {
+				font-style: italic;
+			}
+				#speakers ul li p.topic a {
+					display: block;
+					color: #903; font-style: normal; font-weight: bold;
+					text-decoration: none;
+				}
+				#speakers ul li p.topic a:hover,
+				#speakers ul li p.topic a:focus,
+				#speakers ul li p.topic a:active {
+					text-decoration: underline;
+				}
+
+#talk {}
+	#talk h2 {
+		margin: 0.3em 0 0.5em;
+	}
+		
+#content article.vcard {
+	position: relative;
+}
+	#content article.vcard header,
+	#content article.vcard header h1,
+	#content article.vcard header p {
+		padding: 0; margin: 0;
+		font-size: 100%; text-transform: none; text-align: left; letter-spacing: 0;
+		color: #666;
+		background: transparent;
+	}
+	#content article.vcard header {
+		overflow: visible;
+		float: left;
+		width: 100%;
+		margin-bottom: 20px; padding-bottom: 15px;
+		background: url(img/misc/divider.gif) repeat-x 0 100%;
+	}
+		#content article.vcard header h1,
+		#content article.vcard header p {
+			float: right; clear: right;
+			width: 74%;
+		}
+		#content article.vcard header h1 {
+			font-size: 56px; color: #178;
+		}
+		#content article.vcard header p {
+			font-size: 18px; font-style: italic; color: #178;
+		}
+		
+	#content article.vcard aside.photo {
+		position: absolute; top: 0; left: 0;
+		width: 21%;
+		margin: -40px 5% 20px 0;
+	}
+		#content article.vcard aside.photo img {
+			width: 100%; height: auto;
+		}
+		
+	#content article.vcard #talk {
+		float: left;
+		width: 45%;
+		padding-right: 0; padding-left: 26%;
+	}
+	#content article.vcard #about {
+		float: right;
+		width: 25%;
+		padding-right: 0; padding-left: 4%;
+		font-size: 14px;
+	}
+	
+#host {
+	padding-top: 20px; margin-top: 50px;
+	background: url(img/misc/divider.gif) repeat-x 0 0;
+}
+	#host h2,
+	#host p {
+		float: right; clear: right;
+		width: 60%;
+		padding: 0 14% 0 0;
+	}
+	
+	
+
+/**
+* =schedule
+* @section Schedule
+* --------------------------------------------------------------------------------------------------
+*/
+#schedule {}
+
+#schedule .vevent {}
+	#schedule .vevent header,
+	#schedule .vevent header h2,
+	#schedule .vevent header p {
+		padding: 0; margin: 0;
+		font-size: 100%; text-transform: none; text-align: left; letter-spacing: 0;
+		color: #666;
+		background: transparent;
+	}
+	#schedule .vevent header {
+		float: left;
+		margin: 0 0 10px;
+	}
+		#schedule .vevent header h2 {
+			margin-bottom: 0;
+			font-size: 28px; color: #C36;
+		}
+		#schedule .vevent header p.entry-date {
+			font-style: italic;
+		}
+	#schedule .vevent div.description {
+		margin-left: 14em;
+	}
+		#schedule .vevent div.description strong {
+			color: #903;
+		}
+		#schedule .vevent div.description aside.photo {
+			float: right;
+			width: 30%; min-width: 150px;
+			margin: -40px 0 20px 20px;
+		}
+			#schedule .vevent div.description aside.photo img {
+				display: block;
+				width: 100%; height: auto;
+			}
+
+#schedule #discussion {
+	padding-top: 20px; margin-top: 50px;
+	background: url(img/misc/divider.gif) repeat-x 0 0;
+}
+	#schedule #discussion ul,
+	#schedule #discussion ul li {
+		margin: 0; padding: 0;
+		list-style: none; list-style-image: none;
+		background: none;
+	}
+	#schedule #discussion ul li,
+	#schedule #discussion table {
+		margin-bottom: 1em;
+	}
+		#schedule #discussion a {
+			display: block;
+			text-decoration: none;
+		}
+		#schedule #discussion ul em,
+		#schedule #discussion table em,
+		#schedule #discussion table a {
+			display: block;
+			color: #903; font-style: normal; font-weight: bold;
+		}
+		#schedule #discussion ul strong,
+		#schedule #discussion table strong {
+			font-weight: normal; color: #666;
+		}
+		#schedule #discussion a:hover,
+		#schedule #discussion a:focus,
+		#schedule #discussion a:active {
+			text-decoration: underline;
+		}
+		
+	#schedule #discussion table {
+		width: 100%;
+	}
+		#schedule #discussion table th,
+		#schedule #discussion table td {
+			padding: 5px;
+		}
+		#schedule #discussion table tr:nth-child(2n+1) td {
+			background-color: #f6f6f6;
+		}
+		#schedule #discussion #discussion-schedule-speaker {
+			min-width: 160px;
+		}
+	
+	
+
+/**
+* =location
+* @section Location
+* --------------------------------------------------------------------------------------------------
+*/
+#location {}
+	#location aside {
+		float: right;
+		width: 66%;
+		margin: 0 0 20px;
+	}
+	
+#addresses {
+	overflow: hidden;
+}
+	#addresses h2 {
+		font-size: 16px; color: #333; font-weight: bold;
+	}
+	#addresses h3 {
+		margin: 0;
+		font-family: Georgia, Times, serif;
+		font-weight: normal; color: #666; line-height: 1.5;
+	}
+	#addresses address {
+		margin: 0 0 2em;
+		font-style: normal;
+	}
+		#addresses address span {
+			display: block;
+		}	
+#addresses aside > div {
+	width: 100% !important;
+}
+
+#directions {
+	overflow: hidden; clear: both;
+	padding-top: 20px; margin-top: 30px;
+	background: url(img/misc/divider.gif) repeat-x 0 0;
+}
+	#directions article {
+		margin-top: 15px;
+	}
+
+			
+/**
+* =tweets
+* @section Tweets
+* --------------------------------------------------------------------------------------------------
+*/
+.tweets,
+.tweets li {
+	margin: 0; padding: 0;
+	list-style: none; list-style-image: none;
+	border: 0 solid #eee;
+	background: none;
+}
+#recent-tweets p.follow {
+	position: absolute; top: 0.4em; right: 0;
+}
+.tweets {
+	margin: -10px 0 0;
+}
+	.tweets li {
+		margin: 0; padding: 10px 0;
+		font-size: 14px;
+	}
+		.tweets p {
+			margin: 0;
+		}
+		.tweets a.url {
+			position: relative;
+			display: block;
+			padding: 5px 30px 0;
+			color: #777; text-decoration: none; font-size: 12px; font-weight: normal;
+		}
+		.tweets a.url::before {
+			position: absolute; top: 0; left: 0;
+			content: "";
+			height: 0; width: 0;
+			border-right: 20px solid #ecf9fa;
+			border-bottom: 20px solid transparent;
+		}
+		.tweets a.url:hover,
+		.tweets a.url:focus,
+		.tweets a.url:active {
+			text-decoration: underline;
+		}
+		.tweets .rt {
+			padding: 0 0 0 23px;
+			background: transparent url(img/misc/retweet.gif) no-repeat 0 50%;
+		}
+		.tweets .entry-content {
+			padding: 10px 20px; margin: 0;
+			background-color: #ecf9fa;
+		}
+		.tweets .entry-content a {
+			color: #298892;
+		}
+		
+
+			
+/**
+* =sponsors
+* @section Sponsors
+* --------------------------------------------------------------------------------------------------
+*/
+#sponsors {
+	margin-top: 0; padding-top: 120px;
+	background: url(img/layout/footer.jpg) repeat-x 50% 0;
+}
+	#sponsors h3 {
+		margin-bottom: 10px; padding: 0;
+		font-size: 20px; font-weight: bold;
+	}
+	#sponsors ul,
+	#sponsors ul li {
+		list-style: none; list-style-image: none;
+		border: 0 solid #eee;
+		background: none;
+	}
+	#sponsors ul {
+		overflow: hidden;
+		margin-top: 0;
+	}
+		#sponsors ul li {
+			float: left;
+			margin: 0 20px 0 0;
+		}
+			#sponsors ul li a {
+				display: block;
+				outline: 0;
+				border: 0;
+			}
+	
+
+			
+/**
+* =rwd
+* @section Media Queries
+* --------------------------------------------------------------------------------------------------
+*/
+@media all and (max-width: 1060px) {
+	#recent-tweets p.follow {
+		position: relative; top: 15px; right: auto;
+	}
+}
+@media all and (max-width: 800px) {
+	header h2 strong {
+		display: block;
+	}
+		header h2 span::before {
+			content: "";
+			padding: 0;
+		}
+	#intro p.lede,
+	#intro div.buy {
+		float: none;
+		width: auto;
+	}
+	#intro div.buy {
+		margin-top: 15px;
+	}
+	#location aside {
+		float: none;
+		width: auto;
+	}
+	#location article,
+	#content article.vcard #talk,
+	#content article.vcard #about {
+		float: left;
+		width: 46%;
+		padding-right: 4%; padding-left: 0;
+	}
+	#location article:last-child,
+	#content article.vcard #about {
+		padding-right: 0; padding-left: 4%;
+	}
+	#host h2,
+	#host p {
+		width: 74%;
+		padding-right: 0;
+	}
+	#speakers ul.details li {
+		width: 34%;
+		margin: 0 5%;
+	}	
+	#content article.vcard aside.photo {
+		margin-top: 0;
+	}
+	#content #host aside.photo {
+		margin-top: 20px;
+	}
+}
+@media all and (max-width: 700px) {
+	#schedule .vevent header {
+		float: none;
+	}
+	#schedule .vevent div.description {
+		margin-left: 0;
+	}
+		#schedule .vevent div.description aside.photo {
+			width: 40%;
+		}
+	#content article.vcard header h1 {
+		font-size: 46px;
+	}
+	
+}
+@media all and (max-width: 600px) {
+	header  {
+		font-size: 75%;
+		padding-bottom: 13%;
+	}
+	#about,
+	#recent-tweets,
+	#talk,
+	#directions article,
+	#content article.vcard #talk,
+	#content article.vcard #about,
+	#content article.vcard #about {
+		float: none;
+		display: block;
+		width: auto;
+		padding-left: 0; padding-right: 0; margin-left: 0;
+	}
+	#intro p.lede {
+		font-size: 30px;
+	}
+	#content article.vcard header h1,
+	#content article.vcard header p {
+		float: none; clear: both;
+		width: auto;
+	}
+	#content article.vcard aside.photo {
+		position: relative; top: 0; left: 0;
+		float: none;
+		min-width: 30%; width: auto; max-width: 200px;
+		margin: 0 auto 15px;
+	}
+	#content article.vcard #about {
+		border-top: 1px solid #ccc;
+		padding-top: 20px;
+	}
+	#content #host h2,
+	#content #host p {
+		float: none;
+		width: auto;
+	}
+	#content #host aside.photo {
+		float: left;
+		min-width: 30%;
+		margin: 0 4% 70px 0;
+	}
+	#content #host p {
+		margin-left: 35%;
+	}
+	#speakers ul {
+		margin-left: 0;
+	}
+	#speakers ul.details li {
+		width: auto;
+		margin: 0 0 20px;
+	}
+}
+@media all and (max-width: 480px) {
+	body {
+		padding-top: 9.5em;
+	}
+	header {
+		font-size: 60%;
+	}
+	nav ul li,
+	nav ul li a {
+		float: none;
+		display: block;
+		margin: 0;
+	}
+		nav ul li a:hover,
+		nav ul li a:focus,
+		nav ul li a:active,
+		body.homepage nav ul li.home a,
+		nav ul li.active a {
+			background: rgba(255, 255, 255, 0.5);
+		}
+		nav ul li.active a::after,
+		body.homepage nav ul li.home a::after {
+			position: absolute; left: 0; bottom: 0;
+			display: none;
+			content: "";
+			width: 0; height: 0;
+			margin: 0;
+			border: 0;
+		}
+	
+	#speakers ul li {
+		width: 44%;
+	}
+	#location article,
+	#location article:last-child {
+		float: none;
+		width: auto;
+		padding: 0;
+	}
+	#content #host aside.photo {
+		display: none;
+	}
+	#content #host p {
+		margin-left: 0;
+	}
+}

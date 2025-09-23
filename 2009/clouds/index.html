@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=utf-8">
+	
+	<title>Clouds…</title>
+	
+	<link rel="stylesheet" type="text/css" media="projection,screen" href="css/clouds.css">
+</head>
+<body>
+	<div id="sun"></div>
+	<ul id="clouds">
+		<li id="cloud1"></li>
+		<li id="cloud2"></li>
+		<li id="cloud3"></li>
+		<li id="cloud4"></li>
+		<li id="cloud5"></li>
+	</ul>
+	
+	<script type="text/javascript" src="js/jquery.js"></script>
+	<script type="text/javascript" src="js/jquery.jparallax.js"></script>
+	<script type="text/javascript">
+		var $clouds, total, ii, move;
+		$clouds	= $('#clouds li');
+		total	= $clouds.length;
+		ii		= 1;
+		move	= false;
+		
+		$('#clouds').jparallax({
+			mouseport: jQuery('body'),
+			yparallax: false
+		}, {
+			xorigin: 0.25,
+			xtravel: '300px'
+		}, {
+			xorigin: 0.3,
+			xtravel: '30%'
+		}, {
+			xorigin: 0.5,
+			xtravel: '25%'
+		}, {
+			xorigin: 0.7,
+			xtravel: '120%'
+		}, {
+			xorigin: 0.7,
+			xtravel: '750px'
+		});
+		
+		$clouds.each(function(i, e){
+			duration = Math.random() * 3000;
+			$(this).animate({opacity: 'toggle'}, duration, function(){
+				if(total === ii) {
+					move = true;
+					//$clouds.trigger('move');
+				}
+				ii++;
+			});
+		}).bind('move', function(){
+			duration = Math.random() * 5000;
+			distance = Math.random() * 250;
+			if(move === true && total === ii) {
+				$(this).animate({marginLeft: '+' + distance + 'px'}, duration);
+			}
+		});
+	</script>
+</body>
+</html>

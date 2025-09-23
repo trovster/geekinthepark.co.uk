@@ -1,0 +1,101 @@
+/*
+* Author: 		Trevor Morris
+* Contact:		trovster@gmail.com
+* Version:		0.5
+* Updated:		18/01/2008
+* Notes:		Typography stylesheet.
+*
+* CONTENTS
+* -------------------------
+* =b basics
+* =t typography
+* =h headings
+* 
+*
+* COLOURS
+* -------------------------
+* green	- #480;
+* blue	- #069
+* brown - #3f3930;
+* 
+*/
+
+
+/* =b basics
+--------------------------------------------------------------------------------------------------*/
+html, body {
+	background: #cfdfef url(images/body.jpg) repeat 0 0;
+}
+body {
+	position: relative;
+	font: normal normal 62.5%/1.5 Helvetica, Arial, sans-serif; /* 62.5% means a default font-size of 10px based upon 16px base-font */
+	line-height: 1.5; /* YEH, this is for Safari - http://www.quirksmode.org/bugreports/archives/2006/09/Line_height_declaration_in_short_hand_form.html */
+	color: #3f3930;
+}
+p, ul, ol, dl, blockquote, fieldset {
+	margin: -0.35em 0 1em;
+}
+img {
+	display: block;
+}
+strong {
+	font-weight: bold;
+}
+em {
+	font-style: italic;
+}
+
+
+/* =t typography
+--------------------------------------------------------------------------------------------------*/
+a:link, a:visited, a:focus, a:hover, a:active {
+	color: #069; text-decoration: none;
+	border-bottom: 1px dotted #069;
+}
+a:hover,
+.fitt_hover, .fitt_hover a {
+	color: #69c;
+	border-bottom-color: #f9f8f7;
+}
+.fitt_hover {
+	cursor: pointer;
+}
+
+#content .introduction,
+#see-you-there,
+#newsletter form input {
+	font-size: 1.25em; /* 15px */
+}
+#about .introduction,
+#thanks-to li a img {
+	font-size: 1.67em; /* 20px */ font-weight: normal; letter-spacing: -1px;
+	font-family: Georgia, "Times New Roman", Times, serif;
+}
+
+
+
+/* =h headings
+--------------------------------------------------------------------------------------------------*/
+h2, h3, h4, h5, h6 {
+	margin-bottom: 0.75em; font-weight: bold;
+}
+h2,
+.section p.time,
+input.submit {
+	text-transform: uppercase; color: #480; font-weight: bold;
+}
+.section h2 {
+	height: 30px; width: 175px;
+	background: url(images/headings.gif) no-repeat -500px -500px;
+}
+
+
+/* remove image replacement on headers */
+#content .section h2,
+.section p.time {
+	height: auto;
+	padding: 15px 3px 0;
+	font-size: 1em; line-height: 1;
+	text-indent: 0;
+	background-image: none;
+}

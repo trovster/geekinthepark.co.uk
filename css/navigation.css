@@ -1,0 +1,51 @@
+/*
+* Author: 		Trevor Morris
+* Contact:		trovster@gmail.com
+* Version:		0.2
+* Updated:		14/01/2008
+* Notes:		Basic navigation setup CSS for all sites.
+*
+* CONTENTS
+* -------------------------
+* =n navigation
+*
+*/
+
+
+/* =n navigation
+--------------------------------------------------------------------------------------------------*/
+#navigation {
+	position: absolute; top: 0; left: 23px; right: 23px; overflow: hidden;
+	width: 574px; /* for IE */
+	border-top: 7px solid #240;
+}
+	#navigation ul {
+		overflow: hidden;
+		float: right;
+		margin: 0 0 0 auto;
+	}
+	#navigation li {
+		float: left;
+		margin-right: 25px;
+	}
+		#navigation li a {
+			display: block; float: left;
+			height: 20px; *height: 27px;
+			margin: 7px 0;
+			text-transform: uppercase; color: #333; text-align: center; font-weight: bold; font-size: 1.2em;
+			border-bottom: 0;
+		}
+		#navigation li a:focus,
+		#navigation li a:hover,
+		#navigation li a:active {
+			color: #240;
+		}
+	#navigation li.l {
+		margin-right: 0;
+	}
+		
+/* active states */
+#navigation li.active,
+body.home #navigation li.home {
+	background: url(img/navigation.active.gif) no-repeat 50% 100%;
+}

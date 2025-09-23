@@ -1,0 +1,164 @@
+<?php require_once($_SERVER['DOCUMENT_ROOT'].'/_includes/_initialise.php');
+
+
+/* database setup
+============================================================================================================= */
+
+/* form setup
+============================================================================================================= */
+
+/* information setup
+============================================================================================================= */
+$sponsors_array = array(
+	array('text' => 'The Multipack', 'link' => 'http://www.multipack.co.uk', 'class' => array('vcard','multipack','fn','org','url')),
+	array('text' => 'friends of ED', 'link' => 'http://www.friendsofed.com', 'class' => array('vcard','foe','fn','org','url')),
+	array('text' => 'Creation', 'link' => 'http://www.creation.uk.com', 'class' => array('vcard','creation','fn','org','url'))
+);
+
+//$api_google_maps = 'ABQIAAAATS4JKIWDlUx4m8A-fNNXABRuXwOjtRs9XqqrEXCwcvEJfFSTNRS5cWIxp6v2pFRcCMOmT64-a0iiDg';
+
+/* setup the header information
+============================================================================================================= */
+$header = new Header();
+//$header->title = ''
+$header->className = $currentSection;
+$header->className = 'vcalendar';
+$header->dom[] = 'http://maps.google.com/maps?file=api&v=2&key='.$api_google_maps;
+$header->dom[] = 'map.js';
+$header->dom = array();
+$header->Display();
+?>
+
+	<div id="content-main">
+
+		<div id="overview" class="vevent">		
+			<h2>Royal Leamington Spa, <abbr class="dtstart" title="2006-08-27T12:00:00+01:00">27th August 2006</abbr></h2>
+
+			<p class="description"><strong class="summary event">Geek in the Park</strong> is a day-long get together, picnic,
+			and discussion for anyone to do with the Internet (developers, designers, programmers… whatever!).
+			This is a very informal affair so family and friends are very much welcome to attend too.</p>
+
+			<p>The big day is taking place in <em class="location adr"><span class="locality">Royal Leamington Spa</span>,
+			<span class="region">Warwickshire</span></em>. Split in to two main events, <strong class="event">Geek in the Park</strong>
+			starts with The Picnic during the day, followed by The Discussion in the evening.
+			The event starts <abbr class="dtstart" title="2006-08-27T12:00:00+01:00">on Sunday at noon</abbr> and everything should wrap up by around
+			<abbr class="dtend" title="2006-08-27T23:00:00+01:00">11pm</abbr>.</p>
+		</div>
+
+		<div id="picnic" class="vevent">
+			<h3 class="summary"><strong class="event">Geek in the Park: </strong>The Picnic</h3>
+
+			<p class="descirption">The <strong class="event">Geek in the Park</strong> picnic will begin around
+			<abbr class="dtstart" title="2006-08-27T12:00:00+01:00">noon on Sunday 27th August 2006</abbr>
+			in the beautiful <em class="location adr"><span class="venue">Jephson Gardens</span></em>. The geeks,
+			their families, and their friends will enjoy lunch, games, and indulge in general fun.
+			The event is conveniently situated near plenty of cafés, restaurants, play areas, and toilets,
+			so all you have to care about having fun in the sun.</p>
+
+			<p>The picnic will finish around <abbr class="dtend" title="2006-08-27T17:30:00+01:00">5.30pm</abbr>
+			allowing you time to grab some dinner before The Discussion starts at 7pm</p>
+			
+			<p>Be sure to bring along food, drinks, footballs, frisbees™, cricket sets, blankets, sun cream, your kids and a
+			willingness to have a good time! (These are just guidelines – if you think you can introduce something that would make great
+			group entertainment, feel free to bring it along!)</p>
+		</div>
+		<div id="weather">
+			<p>We all know how unpredictable the English weather can be, so we've put some contingencies in place. If we do 
+			get rain (boo), The Picnic will be called off and we'll move inside until The Discussion, which will go ahead
+			whatever happens. Everyone wish for sun!
+			</p>
+		</div>
+
+		<div id="discussion" class="vevent">
+			<h3 class="summary"><strong class="event">Geek in the Park: </strong>The Discussion</h3>
+
+			<p class="description">At <abbr class="dtstart" title="2006-08-27T19:00:00+01:00">7pm</abbr>,
+			<strong class="event">Geek in the Park</strong> moves to the nearby pub called the
+			<em class="location adr"><span class="venue">Jug and Jester</span></em>, for some informative and
+			entertaining speakers. We will also be hosting some off-the-wall competitions, with a chance to win prizes generously
+			donated by the kind people at friends of ED.</p>
+	
+			<div id="speakers">
+				<p>We have the pleasure of playing host to some special guests at The Discussion:</p>
+				
+				<p class="vcard speaker"><img src="/images/patrick_h_lauke.jpg" alt="Photo of Patrick H Lauke" width="50" height="50" class="photo" />
+				<em class="n"><span class="given-name">Patrick</span>
+				<span class="additional-name">H.</span> <span class="family-name">Lauke</span></em> is the
+				<span class="role">web editor for the <span class="organization-name">University of Salford</span></span>
+				and a member of the	Web Standards Project Accessibility Task Force.
+				Patrick also writes on <a href="http://www.splintered.co.uk" class="url">splintered</a>, his freelance creativity and design site.</p>
+				
+				<p class="vcard speaker"><img src="/images/bruce_lawson.jpg" alt="Photo of Bruce Lawson" width="50" height="50" class="photo" />
+				<em class="fn">Bruce Lawson</em> is also a member of the Web Standards
+				Project Accessibility Task Force, and he is co-author and technical reviewer of 
+				<a href="http://www.friendsofed.com/book.html?isbn=1590596382">Web Accessibility: Web Standards and Regulatory Compliance</a>.
+				Bruce writes on <a href="http://www.brucelawson.co.uk" class="url">a personal site</a>.</p>
+				
+				<p>Patrick and Bruce will both be discussing 'Where the rubber meets the road: Web Accessibility and Pragmatism'.</p>		
+
+				<p id="recording">Never fear if you cannot attend the discussions. We will be recording the speeches
+				and <abbr title="Question and Answer">Q&#38;A</abbr> session which will be made available here on the website after the event.</p>
+			</div>
+		</div>
+
+		<div id="travel">
+			<h3>How to get there</h3>
+
+			<h4 id="train">Train</h4>
+			<p>Jephson Gardens is only a 10-minute walk from the Leamington Spa train station. You should head left out of the station
+			entrance and walk to the railway bridge where you then take another left. You should now be approaching
+			the Royal Pump Rooms on your left; Jephson Gardens entrance is immediately on your right.</p>
+
+			<p>Royal Leamington Spa station has excellent connections from Birmingham New Street station as well
+			as a frequent direct service from London.</p>
+
+			<h4 id="road">Road</h4>
+			<p>Royal Leamington Spa is close to the M40 motorway, linking it to Birmingham and London. The A46 also links
+			it to Coventry. There is parking (with disabled spaces) in Newbold Terrace, with the nearest Pay and Display
+			at St Peter's multi-storey car park. On-street parking is also available in Dormer Place. Newbold Comyn Park
+			has a large car park and is a just 10 minutes away from the event.</p>
+			
+			<div id="map">
+				<!-- map of the area, with the train station, the gardens, the pub, and the major road marked -->
+				<!-- longdesc contains information about each place, including street name and postcode -->
+				<img src="/images/map.png" alt="Map of area with places marked on" width="550" height="350" longdesc="/map.txt" />
+			</div>
+		</div>
+
+	<h3 id="sign-up">How much &#38; where can I sign up?</h3>
+	<p>You don't need to start emptying your pockets or signing on any dotted lines to join in with the fun
+	- just turn up on the day and enjoy the company. That said, if you could leave a comment we would very much
+	appreciate it as it will allow us to do some guesstimating and get an idea of whose likely to be there.</p>
+
+	<p>And if you think you'll forget? Anyone who comments will automatically get a reminder email with some final
+	information just before the event. You could
+	always <a href="http://suda.co.uk/projects/X2V/get-vcal.php?uri=http://www.geekinthepark.co.uk">download a vCard of the event</a>
+	for your personal organiser to remind you too.</p>
+
+	<h3 id="what-about">What about...?</h3>
+	<p>If that hasn't quenched your thirst for knowledge about this year's Geek In The Park, feel free
+	to <a href="mailto:2006@geekinthepark.co.uk">drop us a line</a> or leave a comment below and we'll try and fill
+	in the blanks.</p>
+
+	<p id="see"><strong>See you there!</strong></p>
+
+	<!-- end of div id #content-main -->
+	</div>
+	
+	<div id="content-supplementary">
+		<h2>Supplementary</h2>
+		<h3>Thanks to</h3>
+		<p>This event was brought to you by a few good friends, so go check
+		out their stuff...</p>
+		<?php echo createList($sponsors_array,'sponsors'); ?>
+	<!-- end of div id #content-supplementary -->
+	</div>
+
+<!-- end of div id #content -->
+</div>
+
+<div id="grass-top"></div>
+	
+<?php echo comments_show(comments_setup()); ?>
+
+<?php require_once($_SERVER['DOCUMENT_ROOT'].'/_includes/footer.php'); ?>

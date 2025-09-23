@@ -1,0 +1,39 @@
+<section id="speakers">
+	<h1>Speakers</h1>
+	
+	<ul class="details">
+		<?php foreach($speakers as $speaker): ?>
+		<?php
+		$speaker['link-attr']['href'] = $speaker['href'];
+		?>
+		<li<?php echo attr($speaker['attr']); ?>>
+			<a<?php echo attr($speaker['link-attr']); ?>><?php echo img($speaker['photo']); ?></a>
+			<div class="description">
+				<?php echo typography($speaker['bio']); ?>
+			</div>
+			<p class="topic">Presenting… <a href="<?php echo $speaker['href']; ?>"><?php echo $speaker['topic']; ?></a></p>
+		</li>
+		<?php endforeach; ?>
+	</ul>
+	
+	<article id="host" class="vcard" itemscope itemtype="http://schema.org/Person">
+		<h2>Your host for the evening…</h2>
+		
+		<aside class="photo">
+			<span>
+				<img src="/img/speakers/anthony-williams.thumbnail.jpg" alt="Anthony Williams" title="" class="photo" />
+			</span>
+		<!-- end of aside .photo -->
+		</aside>
+
+		<p><strong class="fn" itemprop="name">Anthony Williams</strong> is a geek,
+		dad, website maker, karate instructor and organiser of the Leamington Multipack
+		meet-ups. And he will be your guide through the evenings events.</p>
+		
+		<p class="website"><a href="http://plus.abitgone.co.uk/" class="url">plus.abitgone.co.uk</a></p>
+		<p class="twitter"><a href="http://twitter.com/abitgone" class="url">@abitgone</a></p>
+	<!-- end of article #host -->
+	</article>
+	
+<!-- end of section #speakers -->
+</section>

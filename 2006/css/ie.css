@@ -1,0 +1,23 @@
+form#comments-form dt.required {
+	padding-right: 79px;
+	background-position: 100% 10px;
+}
+form#comments-form dd.required {
+	background-position: 100% -22px;
+}
+#comments .hentry .gravatar {
+	position: absolute; top: 17px; left: 27px;
+}
+#comments {
+	background-image: none;
+}
+#comments li.lli {
+	position: static;
+}
+/*Swap in a GIF*/
+#grass-top {
+	background: transparent url(images/grass-repeat-top.gif) repeat-x 0 0;
+}
+#grass-bottom {
+	background: transparent url(images/grass-repeat-bottom.gif) repeat-x 0 0;
+}
