@@ -1,4 +1,5 @@
 .well-known
+.DS_Store
 cgi-bin
 _cache
 
