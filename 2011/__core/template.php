@@ -51,7 +51,7 @@ class Template {
 		$this->_request 	= (string) str_replace('/index.php', '', $this->_request);
 		$this->_request 	= (string) str_replace('/_index.php', '', $this->_request);
 		$this->_request 	= (string) trim($this->_request, '/');
-		$this->_request 	= (string) ltrim($this->_request, $pathOffset);
+		$this->_request 	= (string) ltrim($this->_request);
 		$this->_params		= array_filter(explode('/', $this->_request));
 		$this->_class		= array_merge($this->_params, $this->_class);
 		$this->_class[]		= implode('-', $this->_params);
@@ -292,7 +292,7 @@ class Template {
 				return '';
 			}
 		}
-		
+
 		switch(substr($this->_request, strrpos($this->_request, '.'))) {
 			case '.xml':
 				$view .= $suffix ? '.xml' : '';
@@ -341,7 +341,7 @@ class Template {
 	* output()
 	* @return text
 	*/
-	public function output() {		
+	public function output() {
 		if($this->_error !== false) {
 			switch($this->_error) {
 				case '500':

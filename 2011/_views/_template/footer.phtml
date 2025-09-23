@@ -1,1 +1,34 @@
-		<!-- end of div #content -->		</div>		<footer>			<section id="sponsors">				<h3>A big thanks to our sponsors</h3>				<?php echo ul(array_map('sponsorsUl', $sponsors)); ?>			</section>		</footer>		<!-- Javascript at the bottom for fast page loading -->		<!-- Grab Google CDN's jQuery. fall back to local if necessary -->		<!-- <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.6.1/jquery.min.js"></script> -->		<script>!window.jQuery && document.write('<script src="/js/jquery/1.6.1.js"><\/script>')</script>		<?php if(count($javascript) > 0): ?><?php foreach($javascript as $script): ?><?php echo script($script); ?>		<?php endforeach; ?>		<?php endif; ?>		<?php if(!empty($analyticsCode)): ?>		<!-- asynchronous google analytics: mathiasbynens.be/notes/async-analytics-snippet -->		<script>			var _gaq = [['_setAccount', '<?php echo $analyticsCode; ?>'], ['_trackPageview']];			(function(d, t) {				var g = d.createElement(t),				s = d.getElementsByTagName(t)[0];				g.async = true;				g.src = '//www.google-analytics.com/ga.js';				s.parentNode.insertBefore(g, s);			})(document, 'script');		</script>		<?php endif; ?>	</body></html>
+		<!-- end of div #content -->
+		</div>
+
+		<footer>
+			<section id="sponsors">
+				<h3>A big thanks to our sponsors</h3>
+				<?php echo ul(array_map('sponsorsUl', $sponsors ?? [])); ?>
+			</section>
+		</footer>
+
+		<!-- Javascript at the bottom for fast page loading -->
+		<!-- Grab Google CDN's jQuery. fall back to local if necessary -->
+		<!-- <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.6.1/jquery.min.js"></script> -->
+		<script>!window.jQuery && document.write('<script src="/js/jquery/1.6.1.js"><\/script>')</script>
+		<?php if(count($javascript) > 0): ?>
+<?php foreach($javascript as $script): ?><?php echo script($script); ?>
+		<?php endforeach; ?>
+		<?php endif; ?>
+
+		<?php if(!empty($analyticsCode)): ?>
+		<!-- asynchronous google analytics: mathiasbynens.be/notes/async-analytics-snippet -->
+		<script>
+			var _gaq = [['_setAccount', '<?php echo $analyticsCode; ?>'], ['_trackPageview']];
+			(function(d, t) {
+				var g = d.createElement(t),
+				s = d.getElementsByTagName(t)[0];
+				g.async = true;
+				g.src = '//www.google-analytics.com/ga.js';
+				s.parentNode.insertBefore(g, s);
+			})(document, 'script');
+		</script>
+		<?php endif; ?>
+	</body>
+</html>

@@ -1,6 +1,6 @@
 <section id="schedule">
 	<h1>Schedule</h1>
-	
+
 	<article id="picnic" class="vevent" itemscope itemtype="http://schema.org/SocialEvent">
 		<header>
 			<h2 class="summary">The Picnic</h2>
@@ -10,7 +10,7 @@
 				<time class="dtend" itemprop="endDate" title="2011-08-13T17:00:00+01:00" datetime="2011-08-13T17:00:00+01:00">5pm</time>
 			</p>
 		</header>
-		
+
 		<div class="description">
 			<aside class="photo">
 				<span>
@@ -18,13 +18,13 @@
 				</span>
 			<!-- end of aside .photo -->
 			</aside>
-			
+
 			<p>The day begins around noon in the beautiful <strong class="venue">Royal Pump Room Gardens</strong> in Royal
 			Leamington Spa. So join us, sit back and soak up the sun and chat about everything web.
 			The geeks, their families, and friends will enjoy lunch, games, and indulge in general
 			fun. The event is conveniently situated near plenty of cafés, restaurants, play areas
 			and toilets, so all you have to care about is having fun in the sun.</p>
-			
+
 			<p>Be sure to bring along food, drinks, footballs, frisbees™, cricket sets, blankets,
 			sun cream, your kids and a willingness to have a good time! However, we all know
 			how unpredictable the English weather can be! In the event of rain, The Picnic will be
@@ -33,7 +33,7 @@
 		</div>
 	<!-- end of article #picnic -->
 	</article>
-	
+
 	<article id="discussion" class="vevent" itemscope itemtype="http://schema.org/SocialEvent">
 		<header>
 			<h2 class="summary">The Discussion</h2>
@@ -43,7 +43,7 @@
 				<time class="dtend" itemprop="endDate" title="2011-08-13T23:00:00+01:00" datetime="2011-08-13T23:00:00+01:00">11pm</time>
 			</p>
 		</header>
-		
+
 		<div class="description">
 			<aside class="photo">
 				<span>
@@ -51,20 +51,20 @@
 				</span>
 			<!-- end of aside .photo -->
 			</aside>
-			
+
 			<p>At 5pm we’ll head indoors to the <strong class="venue">Sozzled Sausage</strong> for some informative and
 			entertaining talks by industry-leading British speakers.</p>
-			
+
 			<p>Head upstairs to the event area grab a drink at the bar and enjoy the <strong>free buffet</strong>.
 			The presentations will start at 6pm and will be concluded by 9.30pm. There will be a break
 			half-way through the evening for you to top up your drinks, take a loo break
 			and chat to fellow attendees and speakers.</p>
-			
+
 			<p>There will be no time for questions during the presentations, but there will be a
 			<abbr title="Question and Answer">Q&A</abbr> session at the end. There will be a
 			facility to submit your questions throughout the evening which our host will choose
 			the best from.</p>
-			
+
 			<table id="discussion-schedule">
 				<caption>Order of Speakers for The Discussion</caption>
 				<colgroup>
@@ -79,7 +79,7 @@
 				</thead>
 				<tbody>
 					<?php sort($speakers); ?>
-					<?php foreach($speakers as $speaker): ?>
+					<?php foreach($speakers ?? [] as $speaker): ?>
 					<tr class="vevent" itemscope itemtype="http://schema.org/SocialEvent">
 						<?php $time = strtotime($speaker['time'] . ' 2011-08-13'); ?>
 						<td headers="discussion-schedule-time">
@@ -95,10 +95,10 @@
 					<?php endforeach; ?>
 				</tbody>
 			</table>
-			
+
 			<?php /*
 			<ul>
-			<?php foreach($speakers as $speaker): ?>
+			<?php foreach($speakers ?? [] as $speaker): ?>
 				<li><a href="<?php echo $speaker['href']; ?>">
 					<em><?php echo $speaker['topic']; ?></em>
 					<strong><?php echo $speaker['forename'] . ' ' . $speaker['surname']; ?></strong>
@@ -110,6 +110,6 @@
 		</div>
 	<!-- end of article #picnic -->
 	</article>
-	
+
 <!-- end of section #schedule -->
 </section>

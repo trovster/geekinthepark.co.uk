@@ -3,7 +3,7 @@
 /*===============================================================
  * php-typogrify
  ================================================================
- * Prettifies your web typography by preventing ugly quotes and 'widows' 
+ * Prettifies your web typography by preventing ugly quotes and 'widows'
  * and providing CSS hooks to style some special cases.
  * It's a port of the original Python code by Christian Metts.
  *
@@ -22,15 +22,15 @@
  * ==============================================================
  *
  * Copyright (c) 2007, Hamish Macpherson
- * 
+ *
  * All rights reserved.
- * 
+ *
  * Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
- * 
+ *
  *     * Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
  *     * Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
  *     * Neither the name of the php-typogrify nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
  * "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
  * LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
@@ -42,7 +42,7 @@
  * LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
  * NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
  * SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
- * 
+ *
  *==============================================================*/
 
 // We need some smartypants :)
@@ -50,11 +50,11 @@
 
 /**
  * amp
- * 
+ *
  * Wraps apersands in html with ``<span class="amp">`` so they can be
- * styled with CSS. Ampersands are also normalized to ``&amp;``. Requires 
+ * styled with CSS. Ampersands are also normalized to ``&amp;``. Requires
  * ampersands to have whitespace or an ``&nbsp;`` on both sides.
- * 
+ *
  * It won't mess up & that are already wrapped, in entities or URLs
  */
 function amp( $text )
@@ -65,7 +65,7 @@ function amp( $text )
 
 /**
  * dash
- * 
+ *
  * Puts a &thinsp; before and after an &ndash or &mdash;
  * Dashes may have whitespace or an ``&nbsp;`` on both sides
  */
@@ -85,10 +85,10 @@ function _cap_wrapper( $matchobj )
     {
         return sprintf('<span class="caps">%s</span>', $matchobj[2]);
     }
-    else 
+    else
     {
         $mthree = $matchobj[3];
-        if ( ($mthree{strlen($mthree)-1}) == " " )
+        if ( ($mthree[strlen($mthree)-1]) == " " )
         {
             $caps = substr($mthree, 0, -1);
             $tail = ' ';
@@ -97,7 +97,7 @@ function _cap_wrapper( $matchobj )
         {
             $caps = $mthree;
             $tail = '';
-        }            
+        }
         return sprintf('<span class="caps">%s</span>%s', $caps, $tail);
     }
 }
@@ -105,18 +105,18 @@ function _cap_wrapper( $matchobj )
 /**
  * caps
  *
- * Wraps multiple capital letters in ``<span class="caps">`` 
- * so they can be styled with CSS. 
- * 
+ * Wraps multiple capital letters in ``<span class="caps">``
+ * so they can be styled with CSS.
+ *
  * Uses the smartypants tokenizer to not screw with HTML or with tags it shouldn't.
  */
 function caps( $text )
 {
     // Tokenize; see smartypants.php
-    $tokens = _TokenizeHTML($text);    
+    $tokens = _TokenizeHTML($text);
     $result = array();
     $in_skipped_tag = false;
-    
+
     $cap_finder = "/(
             (\b[A-Z\d]*        # Group 2: Any amount of caps and digits
             [A-Z]\d*[A-Z]      # A cap string much at least include two caps (but they can have digits between them)
@@ -124,16 +124,16 @@ function caps( $text )
             | (\b[A-Z]+\.\s?   # OR: Group 3: Some caps, followed by a '.' and an optional space
             (?:[A-Z]+\.\s?)+)  # Followed by the same thing at least once more
             (?:\s|\b|$))/x";
-    
+
     $tags_to_skip_regex = "/<(\/)?(?:pre|code|kbd|script|math)[^>]*>/i";
-    
+
     foreach ($tokens as $token)
     {
         if ( $token[0] == "tag" )
         {
             // Don't mess with tags.
             $result[] = $token[1];
-            $close_match = preg_match($tags_to_skip_regex, $token[1]);            
+            $close_match = preg_match($tags_to_skip_regex, $token[1]);
             if ( $close_match )
             {
                 $in_skipped_tag = true;
@@ -154,8 +154,8 @@ function caps( $text )
                 $result[] = preg_replace_callback($cap_finder, '_cap_wrapper', $token[1]);
             }
         }
-    }        
-    return join("", $result);    
+    }
+    return join("", $result);
 }
 
 function _quote_wrapper( $matchobj )
@@ -176,7 +176,7 @@ function _quote_wrapper( $matchobj )
 /**
  * initial_quotes
  *
- * Wraps initial quotes in ``class="dquo"`` for double quotes or  
+ * Wraps initial quotes in ``class="dquo"`` for double quotes or
  * ``class="quo"`` for single quotes. Works in these block tags ``(h1-h6, p, li)``
  * and also accounts for potential opening inline elements ``a, em, strong, span, b, i``
  * Optionally choose to apply quote span tags to Gullemets as well.
@@ -184,32 +184,32 @@ function _quote_wrapper( $matchobj )
 function initial_quotes( $text, $do_guillemets = false )
 {
     $quote_finder = "/((<(p|h[1-6]|li)[^>]*>|^)                     # start with an opening p, h1-6, li or the start of the string
-                    \s*                                             # optional white space! 
+                    \s*                                             # optional white space!
                     (<(a|em|span|strong|i|b)[^>]*>\s*)*)            # optional opening inline tags, with more optional white space for each.
                     ((\"|&ldquo;|&\#8220;)|('|&lsquo;|&\#8216;))    # Find me a quote! (only need to find the left quotes and the primes)
                                                                     # double quotes are in group 7, singles in group 8
                     /ix";
-    
+
     if ($do_guillemets)
     {
     	$quote_finder = "/((<(p|h[1-6]|li)[^>]*>|^)                     					# start with an opening p, h1-6, li or the start of the string
-	                    \s*                                             					# optional white space! 
+	                    \s*                                             					# optional white space!
 	                    (<(a|em|span|strong|i|b)[^>]*>\s*)*)            					# optional opening inline tags, with more optional white space for each.
 	                    ((\"|&ldquo;|&\#8220;|\xAE|&\#171;|&laquo;)|('|&lsquo;|&\#8216;))    # Find me a quote! (only need to find the left quotes and the primes) - also look for guillemets (>> and << characters))
 	                                                                    					# double quotes are in group 7, singles in group 8
 	                    /ix";
     }
-                    
+
     return preg_replace_callback($quote_finder, '_quote_wrapper', $text);
 }
 
 /**
  * widont
- * 
+ *
  * Replaces the space between the last two words in a string with ``&nbsp;``
- * Works in these block tags ``(h1-h6, p, li)`` and also accounts for 
+ * Works in these block tags ``(h1-h6, p, li)`` and also accounts for
  * potential closing inline elements ``a, em, strong, span, b, i``
- * 
+ *
  * Empty HTMLs shouldn't error
  */
 /* function widont( $text )
@@ -225,14 +225,14 @@ function widont( $text )
     $widont_finder = "/([^ ]) (((<(a|span|i|b|em|strong|acronym|caps|sub|sup|abbr|big|small|code|cite|tt)[^>]*>)* *[^ <>]+)(<\/(a|span|i|b|em|strong|acronym|caps|sub|sup|abbr|big|small|code|cite|tt)>)*[^ <>]* *(<\/(p|h[1-6]|li)>|$))/i";
 
 	//$widont_finder = "/([^{[ \t]+}]){[ \t]+}(((<(a|span|i|b|em|strong|acronym|caps|sub|sup|abbr|big|small|code|cite|tt)[^>]*>)*{[ \t]+}*[^{[ \t]+}<>]+)(<\/(a|span|i|b|em|strong|acronym|caps|sub|sup|abbr|big|small|code|cite|tt)>)*[^{[ \t]+}<>]*{[ \t]+}*(<\/(p|h[1-6]|li)>|$))/i";
-                 
+
     return preg_replace($widont_finder, '$1&nbsp;$2', $text);
 }
 
 /**
  * typogrify
- * 
- * The super typography filter.   
+ *
+ * The super typography filter.
  * Applies the following filters: widont, smartypants, caps, amp, initial_quotes
  * Optionally choose to apply quote span tags to Gullemets as well.
  */
@@ -244,7 +244,7 @@ function typogrify( $text, $do_guillemets = false )
     $text = caps( $text );
     $text = initial_quotes( $text, $do_guillemets );
     $text = dash( $text );
-    
+
     return $text;
 }
 

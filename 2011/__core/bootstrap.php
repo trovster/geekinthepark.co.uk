@@ -23,7 +23,7 @@ $_SERVER['DOCUMENT_ROOT'] = preg_replace('/_?index.php/', '', $_SERVER['DOCUMENT
 /**
 * Get the Development Type
 */
-if(strpos($_SERVER['HTTP_HOST'], '.local') !== false) {
+if(strpos($_SERVER['HTTP_HOST'], '.local') !== false || strpos($_SERVER['HTTP_HOST'], '.test') !== false) {
 	$environment = 'local';
 }
 elseif(strpos($_SERVER['HTTP_HOST'], 'thedesignfrontier') !== false) {

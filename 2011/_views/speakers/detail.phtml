@@ -1,6 +1,6 @@
 <article <?php echo attr($speaker->attr); ?> itemscope itemtype="http://schema.org/Person">
 	<?php $speaker->talk = file_get_contents(APP_PATH . '/data/speakers/' . $safe . '.markdown'); ?>
-	
+
 	<header>
 		<aside class="photo">
 			<span>
@@ -8,17 +8,17 @@
 			</span>
 		<!-- end of aside .photo -->
 		</aside>
-		
+
 		<h1><?php echo $speaker->topic; ?></h1>
 		<p class="by fn" itemprop="name"><?php _e($speaker->forename); ?> <?php _e($speaker->surname); ?></p>
 	<!-- end of header -->
 	</header>
-	
+
 	<section id="talk" class="description">
 		<?php echo typography($speaker->talk); ?>
 	<!-- end of section #talk -->
 	</section>
-	
+
 	<section id="about">
 		<div class="description">
 			<?php echo typography($speaker->bio); ?>
@@ -27,5 +27,5 @@
 		<p class="twitter"><a href="http://twitter.com/<?php echo $speaker->twitter; ?>" class="url">@<?php echo $speaker->twitter; ?></a></p>
 	<!-- end of section #about -->
 	</section>
-	
+
 </article>
